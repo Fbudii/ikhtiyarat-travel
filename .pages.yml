@@ -1,0 +1,40 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: trips
+    label: الرحلات والعروض
+    type: file
+    path: data/trips.json
+    format: json
+    list: true
+    fields:
+      - name: x
+        label: اسم الرحلة والوجهة
+        type: string
+        required: true
+      - name: price
+        label: السعر (ر.س) للشخصين
+        type: string
+        required: true
+        description: اكتبي السعر كما يظهر للزوار، مثال 4,890
+      - name: days
+        label: عدد الأيام
+        type: number
+      - name: nights
+        label: عدد الليالي (حقل محفوظ)
+        type: number
+        hidden: true
+      - name: image
+        label: صورة الوجهة
+        type: image
+        required: true
+      - name: services
+        label: الخدمات المشمولة في التفاصيل
+        type: string
+        list: true
+
+settings:
+  content:
+    merge: true
